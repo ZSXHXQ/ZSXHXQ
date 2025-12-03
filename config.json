@@ -1,0 +1,47 @@
+{
+  "apis": [
+    {
+      "name": "PDF转换接口",
+      "url": "https://api-pdf-pc.zhhainiao.com/pdfweb/convert",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "common": {
+          "app_id": "3",
+          "channel": "3088",
+          "is_tourist": false,
+          "request_id": "test_request_id",
+          "token": "2cfc953349694b998e89ae6682543ad3ba52bd18",
+          "uid": "1447500395748134912"
+        },
+        "convert_type": 2,
+        "file_length": 2866996,
+        "file_type": "pdf",
+        "filename": "退款.pdf",
+        "is_scanned_pdf": true,
+        "md5": "be66dcf0785d6c714e989852436e22b7",
+        "pages": 4,
+        "target_file_type": "docx"
+      }
+    },
+    {
+      "name": "查询进度接口",
+      "url": "https://api-pdf-pc.zhhainiao.com/pdfweb/query_progress",
+      "headers": {
+        "Content-Type": "application/json"
+      },
+      "body": {
+        "common": {
+          "app_id": "3",
+          "channel": "3088",
+          "is_tourist": false,
+          "request_id": "test_request_id",
+          "token": "2cfc9b2c88c404f2c475649ffa1354f97949b617",
+          "uid": "1447500395748134912"
+        },
+        "convert_req_id": "14845"
+      }
+    }
+  ]
+}

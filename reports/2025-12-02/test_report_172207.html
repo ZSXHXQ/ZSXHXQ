@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API并发测试报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .summary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        .summary-card .value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        .summary-card .label {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .api-section {
+            margin: 30px;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .api-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            font-size: 1.8em;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .stat-item .stat-label {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+        .stat-item .stat-value {
+            color: #333;
+            font-size: 1.4em;
+            font-weight: bold;
+        }
+        .chart-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .chart-wrapper {
+            position: relative;
+            height: 300px;
+        }
+        .success { color: #28a745; }
+        .danger { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin: 5px;
+        }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 API并发测试报告</h1>
+            <div class="subtitle">测试时间: 2025-12-02 17:22:07</div>
+            <div class="subtitle">测试模式: 链式调用模式</div>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-card">
+                <div class="label">总耗时</div>
+                <div class="value">2.71s</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">并发数</div>
+                <div class="value">50</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">总链条数</div>
+                <div class="value">500</div>
+            </div>
+            <div class="summary-card">
+                <div class="label">接口数量</div>
+                <div class="value">2</div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h2>PDF转换接口</h2>
+            <p style="color: #666; margin-bottom: 20px;"><strong>URL:</strong> https://api-pdf-pc.zhhainiao.com/pdfweb/convert</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">总请求数</div>
+                    <div class="stat-value">500</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">成功数</div>
+                    <div class="stat-value success">500 (100.0%)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">失败数</div>
+                    <div class="stat-value danger">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">QPS (请求/秒)</div>
+                    <div class="stat-value info">184.63</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">平均响应时间</div>
+                    <div class="stat-value">193.31 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">中位数响应时间</div>
+                    <div class="stat-value">192.59 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">最小响应时间</div>
+                    <div class="stat-value">93.25 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">最大响应时间</div>
+                    <div class="stat-value">451.57 ms</div>
+                </div>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <strong>状态码分布:</strong><br>
+                <span class="badge badge-success">HTTP 200: 500次</span>
+            </div>
+            
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px;">响应时间分布</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chart_PDF转换接口"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="api-section">
+            <h2>查询进度接口</h2>
+            <p style="color: #666; margin-bottom: 20px;"><strong>URL:</strong> https://api-pdf-pc.zhhainiao.com/pdfweb/query_progress</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-label">总请求数</div>
+                    <div class="stat-value">500</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">成功数</div>
+                    <div class="stat-value success">500 (100.0%)</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">失败数</div>
+                    <div class="stat-value danger">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">QPS (请求/秒)</div>
+                    <div class="stat-value info">184.63</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">平均响应时间</div>
+                    <div class="stat-value">62.89 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">中位数响应时间</div>
+                    <div class="stat-value">47.92 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">最小响应时间</div>
+                    <div class="stat-value">39.94 ms</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">最大响应时间</div>
+                    <div class="stat-value">154.91 ms</div>
+                </div>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <strong>状态码分布:</strong><br>
+                <span class="badge badge-success">HTTP 200: 500次</span>
+            </div>
+            
+            <div class="chart-container">
+                <h3 style="margin-bottom: 15px;">响应时间分布</h3>
+                <div class="chart-wrapper">
+                    <canvas id="chart_查询进度接口"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>📊 由高并发API测试工具自动生成</p>
+            <p>Powered by Python + aiohttp + Chart.js</p>
+        </div>
+    </div>
+    
+    <script>
+
+        new Chart(document.getElementById('chart_PDF转换接口'), {
+            type: 'bar',
+            data: {
+                labels: ["0-100ms", "100-200ms", "200-500ms", "500ms-1s", "1-2s", "2-5s", "5s+"],
+                datasets: [{
+                    label: '请求数量',
+                    data: [6, 307, 187, 0, 0, 0, 0],
+                    backgroundColor: 'rgba(102, 126, 234, 0.6)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('chart_查询进度接口'), {
+            type: 'bar',
+            data: {
+                labels: ["0-100ms", "100-200ms", "200-500ms", "500ms-1s", "1-2s", "2-5s", "5s+"],
+                datasets: [{
+                    label: '请求数量',
+                    data: [473, 27, 0, 0, 0, 0, 0],
+                    backgroundColor: 'rgba(102, 126, 234, 0.6)',
+                    borderColor: 'rgba(102, 126, 234, 1)',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
